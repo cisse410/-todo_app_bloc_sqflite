@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/todo.dart';
 
-class TodoCubit extends Cubit<List<Todos>> {
+class TodoCubit extends Cubit<List<Todo>> {
   TodoCubit() : super([]);
 
   void addTodo(String title) {
@@ -11,14 +11,14 @@ class TodoCubit extends Cubit<List<Todos>> {
       print('Title not be empty!');
       return;
     }
-    final todo = Todos(name: title, createdAt: DateTime.now());
+    final todo = Todo(name: title, createdAt: DateTime.now());
     // state.add(todo);
     // emit([...state]);
     emit([...state, todo]);
   }
 
   @override
-  void onChange(Change<List<Todos>> change) {
+  void onChange(Change<List<Todo>> change) {
     print(change);
     super.onChange(change);
   }

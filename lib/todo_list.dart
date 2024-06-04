@@ -23,7 +23,7 @@ class TodoList extends StatelessWidget {
         tooltip: 'Add todo',
         child: const Icon(Icons.add),
       ),
-      body: BlocBuilder<TodoCubit, List<Todos>>(
+      body: BlocBuilder<TodoCubit, List<Todo>>(
         builder: (context, todos) {
           return ListView.builder(
             itemCount: todos.length,
